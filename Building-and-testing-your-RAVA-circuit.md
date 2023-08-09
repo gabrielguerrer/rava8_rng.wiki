@@ -1,13 +1,20 @@
-## Step-by-step procedure
-1. Produce the RAVA's printed circuit board (PCB) 
+## PCB and components
 
-asadasddsa
+The first step is to produce to the RAVA's printed circuit board (PCB). 
+Several companies offer the PCB crafting service, using as input the gerber file made avaliable in the github repository.
+The user then chooses if he/shw will buy all the required components
 
-2. Gather the required components
-2. Acquire all the circuit components
-3. Solder the components to the PCB (the MCU requires special atention)
+The next step is to acquire all the circuit components
 
-## Printed circuit board
+The user may opt by asking the PCB company to solder the components
+usinmg the BOM and CPL files made available
+
+If the user is mannualy soldering the components
+correct polatiries of the 6 Zener diodes
+1 diode
+correct side of the 4 IC components (MCU, CMP, OA1, OA2)
+
+Attention with the MCU as described b
 
 ## Microcontroller
 
@@ -39,3 +46,27 @@ https://github.com/sparkfun/Arduino_Boards/tree/main/sparkfun/avr/bootloaders/ca
 
 USB DFU Bootloader Datasheet
 https://ww1.microchip.com/downloads/en/DeviceDoc/doc7618.pdf
+
+## Testing
+
+The test that can be performed at this stage is to check if the MCU is working and if the user's operational system can detect the device.
+The randomness parameters can only be tested after uploading the firmware.
+Without the firmware, the circuit does not generate the PWM signal used by the boost converter to produce the high voltage that stimulates the reverse Zener diodes into the avalanche noise.
+
+After soldering all components to the PCB, the user should check for a potential short-circuit before powering the circuit.
+This can be done with a multimeter tool configured to emit a noise in case of short-circuit
+GND and 5V headers
+
+The next step is to connect the circuit to a computer's USB port, check if the operational system detects it and configure to.
+
+In Linux, type 
+`sudo dmesg`
+
+
+
+In Windows
+driver
+
+In Machintosh
+
+
