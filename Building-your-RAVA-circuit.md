@@ -44,6 +44,9 @@ https://learn.sparkfun.com/tutorials/installing-an-arduino-bootloader
 
 https://github.com/sparkfun/Arduino_Boards/tree/main/sparkfun/avr/bootloaders/caterina
 
+USB DFU Bootloader
+https://www.microchip.com/en-us/product/atmega32u4#document-table
+
 USB DFU Bootloader Datasheet
 https://ww1.microchip.com/downloads/en/DeviceDoc/doc7618.pdf
 
