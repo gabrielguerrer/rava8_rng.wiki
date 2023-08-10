@@ -37,6 +37,8 @@ Equipped with a programming tool, users have two viable choices for connecting i
 
 The photo below shows both options connected to the USBASP programmer. Both are equally viable, but we'll assume the use of USBASP connected to the RAVA's ISP for the following steps.
 
+### Fuses
+
 Next, we proceed with fuse programming using [AVRDUDE](https://github.com/avrdudes/avrdude/), an open software for downloading and uploading the on-chip memories of Microchip’s AVR MCUs. 
 The AVRDUDE command used to reconfigure the fuses is
 
@@ -55,6 +57,8 @@ Resuming, it states that:
 For more information in the AVRDUDE parameters please see the [user manual](https://www.nongnu.org/avrdude/user-manual/avrdude_3.html).
 
 For more information in the ATmega32u4 fuse parameters, please see the the [ATmega32u4 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf).
+
+### Bootloader
 
 As the MCU comes from factory with LB1 and LB2 lock bits programmed, the fuses are locked and can only be changed by issuing the -e erase memory command. Hence, the default bootloader was erased the previous command and needs to be uploaded again.
 First, download it from the [MCU's manufacturer website](https://www.microchip.com/en-us/product/atmega32u4#document-table). 
