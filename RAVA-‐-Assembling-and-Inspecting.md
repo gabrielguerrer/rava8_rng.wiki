@@ -59,7 +59,7 @@ To check the connection of the programming tool with the MCU, type
 * USBasp: `avrdude -v -c usbasp -p m32u4` 
 * Arduino as ISP: `avrdude -v -c avrisp -p m32u4 -P /dev/ttyACM0 -b 19200`, where the -P flag designates the port to which the Arduino is connected. In a Windows system, adjust this to the appropriate COM port
 
-These are the base commands which will be repeated and extended in the forthcoming sections.  
+These are the base commands which will be repeated and extended in the forthcoming steps.  
 Should any errors arise, begin the troubleshooting process by confirming whether your operating system identifies the programming device. If this detection is successful, then the issue likely resides within the RAVA circuit itself. In such case, the user should review and validate all connections.
 
 ### Fuses
@@ -67,8 +67,6 @@ Should any errors arise, begin the troubleshooting process by confirming whether
 The AVRDUDE command to reprogram the lfuse, hfuse, efuse, and lock bytes is
 
 `avrdude -v -c usbasp -p m32u4 -e -U lfuse:w:0xff:m -U hfuse:w:0xd9:m -U efuse:w:0xf3:m -U lock:w:0xcf:m`
-
-
 
 The employed fuse values correspond to configuration choices which can be visualized through the use of [this fuse calculator](http://eleccelerator.com/fusecalc/fusecalc.php?chip=atmega32u4)
 
@@ -110,12 +108,17 @@ For Linux users, execute the command `sudo dmesg` and inspect the output for inf
 
 In the Windows OS, open to the Device Manager. At this point, an "ATm32U4DFU" device should be visible, confirming the successful connection.
 
-## Next steps
+## Firmware
 
 The randomness characteristics of the RAVA device can only be tested after installing its firmware. Without the firmware, the circuit does not generate the PWM signal used by the boost converter to produce the high voltage that stimulates the reverse Zener diodes into the avalanche noise.
 
-1. To install the RAVA's firmware, see the [Firmware Installation for the RAVA Circuit](https://github.com/gabrielguerrer/rng_rava_firmware/wiki/Firmware-Installation-for-the-RAVA-Circuit) section of the project [rng_rava_firmware](https://github.com/gabrielguerrer/rng_rava_firmware/).
+To install the RAVA's firmware, see the [RAVA - Firmware installation](https://github.com/gabrielguerrer/rng_rava_firmware/wiki/RAVA-%E2%80%90-Firmware-installation) wiki section of the project [rng_rava_firmware](https://github.com/gabrielguerrer/rng_rava_firmware/).
 
-2. After uploading the firmware, move to the section [Testing your RAVA circuit]().
+## Voltage characteristics
 
+Assuming a powered up RAVA circuit with the proper firmware installed, it's possible to test
+
+### Multimeter
+
+### Osciloscope
 
