@@ -21,7 +21,7 @@ This can be done with a multimeter tool configured to emit a noise in case of sh
 GND and 5V headers
 
 
-## Microcontroller
+## Microcontroller (MCU)
 
 The ATmega32u4 MCU is shipped with the CKDIV8 fuse programmed, causing it to operate at 2 MHz while utilizing a 16 MHz oscillator crystal. 
 To achieve the intended 16MHz clock frequency, the fuse setting must be modified.
@@ -30,7 +30,7 @@ Instead, it requires connecting the MCU's SPI interface to an AVR programming to
 
 There is a variety of available AVR programming tools. Two simple, budget-friendly, and readily available options are
 * [Arduino as ISP](https://docs.arduino.cc/built-in-examples/arduino-isp/ArduinoISP)
-* [USBASP](https://www.fischl.de/usbasp/)
+* [USBasp](https://www.fischl.de/usbasp/)
 
 Equipped with a programming tool, users have two viable choices for connecting it to the MCU
 * Employing a TQFP-44 Programmer Adapter to reprogram the MCU before soldering it to the RAVA's PCB
@@ -40,15 +40,35 @@ The photo below shows both options connected to an USBASP programmer.
 
 ![MCU SPI to USBASP](https://github.com/gabrielguerrer/rng_rava/blob/main/images/wiki_mcu_spi_usbasp.jpg)
 
-### Fuses
+### AVRDUDE
 
 To configure the fuses of Microchip's AVR MCUs, we rely on [AVRDUDE](https://github.com/avrdudes/avrdude/), an open-source software designed to manipulate on-chip memories. 
 
-The command used to reprogram the lfuse, hfuse, efuse, and lock bytes is
+On a Debian based Linux OS, AVRDUDE can be installed with:
+`sudo apt install avrdude`
+
+For installing ARDUDE on a Windows OS, download the [last release](https://github.com/avrdudes/avrdude/releases).  
+Next, download and install [Zadig](https://zadig.akeo.ie/).
+Within the Zadig app, the driver configuration proceeds as
+* In the "Options" menu, ensure that "List all Devices" is checked
+* From the dropdown list, choose "USBasp"
+* Select the libusbK driver
+* Finally, click on the "Replace Driver" button to complete the installation
+
+To check the connection of the programming tool with the MCU, type
+* USBasp: `avrdude -v -c usbasp -p m32u4` 
+* Arduino as ISP: `avrdude -v -c avrisp -p m32u4 -P /dev/ttyACM0 -b 19200`, where the -P flag designates the port to which the Arduino is connected. In a Windows system, adjust this to the appropriate COM port
+
+These are the base commands which will be repeated and extended in the forthcoming sections.  
+Should any errors arise, begin the troubleshooting process by confirming whether your operating system identifies the programming device. If this detection is successful, then the issue likely resides within the RAVA circuit itself. In such case, the user should review and validate all connections.
+
+### Fuses
+
+The AVRDUDE command to reprogram the lfuse, hfuse, efuse, and lock bytes is
 
 `avrdude -v -c usbasp -p m32u4 -e -U lfuse:w:0xff:m -U hfuse:w:0xd9:m -U efuse:w:0xf3:m -U lock:w:0xcf:m`
 
-If using Arduino as ISP as the programming tool, adapt the avrdude command by replacing `-c usbasp` with `-c avrisp` and including `-P /dev/ttyACM0 -b 19200`. The -P flag designates the port to which the Arduino is connected. If in a Windows system, adjust this to the appropriate COM port.
+
 
 The employed fuse values correspond to configuration choices which can be visualized through the use of [this fuse calculator](http://eleccelerator.com/fusecalc/fusecalc.php?chip=atmega32u4)
 
@@ -71,33 +91,31 @@ The bootloader is the program that enables firmware updates through the device's
 Since the MCU is shipped from the factory with LB1 and LB2 lock bits enabled, the fuses are effectively locked, rendering them unmodifiable except through the `-e` (erase memory) command. 
 Consequently, the previous command used to reconfigure the fuses resulted in the erasure of the bootloader.
 
-To restore the default bootloader, download it from the [manufacturer's website](https://www.microchip.com/en-us/product/atmega32u4#document-table). For more information about the DFU bootloader, refer to its [datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc7618.pdf).
+To restore the default bootloader, download it from the [manufacturer's website](https://www.microchip.com/en-us/product/atmega32u4#document-table). For more information about the DFU bootloader, refer to its [datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc7618.pdf).  
 Then, upload it with the following command
 
 `avrdude -v -c usbasp -p m32u4 -U flash:w:/path_to_the/ATMega32U4-usbdevice_dfu-1_0_0.hex`
 
 
-## MCU interface with the OS
+## MCU interaction with the OS
 
-The test that can be performed at this stage is to check if the user's operational system can detect the MCU.
+Given that the user possesses a RAVA circuit with the MCU correctly configured with the appropriate fuses and bootloader, the test at this stage involves establishing a connection between the RAVA and the user's computer via the USB port, followed by verifying if the operating system detects the device.
 
-The next step is to connect the circuit to a computer's USB port, check if the operational system detects it and configure to.
+For Linux users, execute the command `sudo dmesg` and inspect the output for information similar to
+```
+[ xxxx.xxxxxx] usb x-x: Product: ATm32U4DFU
+[ xxxx.xxxxxx] usb x-x: Manufacturer: ATMEL
+[ xxxx.xxxxxx] usb x-x: SerialNumber: 1.0.0
+```
 
-In Linux, type 
-`sudo dmesg`
-
-In Windows
-driver
-
-In Machintosh
+In the Windows OS, open to the Device Manager. At this point, an "ATm32U4DFU" device should be visible, confirming the successful connection.
 
 ## Next steps
 
-The randomness characteristics of the device can only be tested after uploading the firmware.
-Without the firmware, the circuit does not generate the PWM signal used by the boost converter to produce the high voltage that stimulates the reverse Zener diodes into the avalanche noise.
+The randomness characteristics of the RAVA device can only be tested after installing its firmware. Without the firmware, the circuit does not generate the PWM signal used by the boost converter to produce the high voltage that stimulates the reverse Zener diodes into the avalanche noise.
 
-To upload the RAVA's firmware please see the Documentation section of the project [rng_rava_firmware](https://github.com/gabrielguerrer/rng_rava_firmware/).
+1. To install the RAVA's firmware, see the [Firmware Installation for the RAVA Circuit](https://github.com/gabrielguerrer/rng_rava_firmware/wiki/Firmware-Installation-for-the-RAVA-Circuit) section of the project [rng_rava_firmware](https://github.com/gabrielguerrer/rng_rava_firmware/).
 
-After having uploaded the proper firmware, move to the next section ["Testing your RAVA circuit"]().
+2. After uploading the firmware, move to the section [Testing your RAVA circuit]().
 
 
