@@ -8,7 +8,7 @@ Concerning the circuit components, there are two options
 * The user may choose to acquire and manually solder them to the PCB
 * The user may ask the PCB manufacturing company to sell and solder the components using the CPL and BOM files available in the repository
 
-**Important:** Soldering the microcontroller (MCU) to the PCB before programming its fuses will require the user to include pin headers in the circuit's ICSP/SPI headers. For more details, see the [Microcontroller](https://github.com/gabrielguerrer/rng_rava/wiki/RAVA-%E2%80%90-Assembling-and-Inspecting#microcontroller) section below.
+**Important:** Soldering the microcontroller (MCU) to the PCB before programming its fuses will require the user to include and solder pin headers to the circuit's ICSP/SPI. For more details, see the [Microcontroller](https://github.com/gabrielguerrer/rng_rava/wiki/RAVA-%E2%80%90-Assembling-and-Inspecting#microcontroller) section below.
 
 The CPL file contains the position and orientation of each component within the assembly.  
 Meanwhile, the BOM file provides access to the manufacturer's distinctive ID code for the components utilized in the circuit.  
