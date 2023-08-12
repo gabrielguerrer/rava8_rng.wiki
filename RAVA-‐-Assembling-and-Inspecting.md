@@ -175,3 +175,8 @@ If a problem arise, do...
 A common issue is that one Ai channel is flat at the 2.5V voltage
 By being compared with its mean, the other A channel will produce decent entropy
 However loosing the differential measurement resiliance to environmental influences
+
+## Next steps
+
+* Install the RAVA driver and test the basic functionality
+* Collect random bytes and perform statistical tests using the diagnostics tool
