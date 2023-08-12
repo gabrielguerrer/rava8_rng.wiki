@@ -134,9 +134,14 @@ To install the RAVA's firmware, see the [RAVA - Firmware installation](https://g
 
 ## Voltage inspection
 
-Assuming a powered up RAVA circuit with the proper firmware installed, it's possible to test
+Assuming a powered-up RAVA circuit is running the proper firmware, the next important step is to check if the noise sources operate accordingly.
+This auditing task should be accomplished before testing the circuit's random byte outputs, as it can unveil underlying issues that might otherwise remain unnoticed.
+
+While a comprehensive assessment necessitates an oscilloscope, we initiate by employing a multimeter to showcase what can be achieved with basic instrumentation. 
 
 ### Multimeter
+
+A multimeter can be used to detect
 
 ### Osciloscope
 
