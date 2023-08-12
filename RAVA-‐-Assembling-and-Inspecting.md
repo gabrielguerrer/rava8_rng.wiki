@@ -1,20 +1,30 @@
 ## PCB and components
 
-The first step is to produce to the RAVA's printed circuit board (PCB). 
-Several companies offer the PCB crafting service, using as input the gerber file made avaliable in the github repository.
-The user then chooses if he/shw will buy all the required components
+The first step is fabricating the RAVA's printed circuit board (PCB). 
+Several companies provide PCB manufacturing services, accepting a Gerber file as input.
+The Gerber file in the RAVA's repository contains all the circuit board details, including top and bottom copper layers, solder masks, silk screen information, and drill data.
 
-The next step is to acquire all the circuit components
+Concerning the circuit components, there are two options
+* The user may choose to acquire and manually solder them to the PCB
+* The user may ask the PCB manufacturing company to sell and solder the components using the BOM and CPL files available in the repository
 
-The user may opt by asking the PCB company to solder the components
-usinmg the BOM and CPL files made available
+The BOM file is a table containing the position and orientation of each component.  
+The CPL file is a table describing the component's ID code in a given company.
+
+The values of resistors
+More precise specification of can be foun in the following table and in the CPL file.
+
+
+**Important:** with the MCU as described b
+
+### Soldering
 
 If the user is mannualy soldering the components
 correct polatiries of the 6 Zener diodes
 1 diode
 correct side of the 4 IC components (MCU, CMP, OA1, OA2)
 
-Attention with the MCU as described b
+### Before powering up
 
 After soldering all components to the PCB, the user should check for a potential short-circuit before powering the circuit.
 This can be done with a multimeter tool configured to emit a noise in case of short-circuit
@@ -114,7 +124,7 @@ The randomness characteristics of the RAVA device can only be tested after insta
 
 To install the RAVA's firmware, see the [RAVA - Firmware installation](https://github.com/gabrielguerrer/rng_rava_firmware/wiki/RAVA-%E2%80%90-Firmware-installation) wiki section of the project [rng_rava_firmware](https://github.com/gabrielguerrer/rng_rava_firmware/).
 
-## Voltage characteristics
+## Voltage inspection
 
 Assuming a powered up RAVA circuit with the proper firmware installed, it's possible to test
 
