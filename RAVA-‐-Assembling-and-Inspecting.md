@@ -18,17 +18,24 @@ This imlementation employs the [following components](https://github.com/gabriel
 
 ### Manual soldering
 
-If the user is mannualy soldering the components
-correct polatiries of the 6 Zener diodes
-1 diode
-correct side of the 4 IC components (MCU, CMP, OA1, OA2)
+Should users opt for manual soldering of the components, special attention must be given to those that require a specific orientation.
+In all cases, the PCB stencil shows features matching the components' markings, thereby revealing the correct placement.
+More specifically
+
+* The MCU, comparator, and operational amplifiers are straightforward. The stencil features circles and lines that align with the ICs' clear markings
+* Zener and Schottky's diodes require more attention due to their ICs' subtle line markings. Given the visibility issue, these components may require magnifying lenses to ensure accurate placement
+
+The MCU is the most challenging component to solder due to its minute connectors.
+Initial concerns about the proximity of each leg and the risk of short circuits might arise. However, various techniques exist to overcome this problem, such as employing flux paste to facilitate the solder distribution and removing excesses using a desoldering braid.
+
+For additional insights, search for "SMD soldering tutorial" to find guidance on effective soldering methods.
 
 ### Before powering up
 
-After soldering all components to the PCB, the user should check for a potential short-circuit before powering the circuit.
-This can be done with a multimeter tool configured to emit a noise in case of short-circuit
-GND and 5V headers
+Before powering the circuit for the first time, the user must evaluate any potential short circuits.
 
+This assessment can be conducted by measuring the resistance difference between the GND and 5V headers with a multimeter tool.
+A reading of 0 Ohms indicates a short circuit, thereby prompting a reevaluation of the circuit connections.
 
 ## Microcontroller
 
