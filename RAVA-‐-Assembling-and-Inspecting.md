@@ -105,7 +105,7 @@ Then, upload it with the following command
 `avrdude -v -c usbasp -p m32u4 -U flash:w:/path_to_the/ATMega32U4-usbdevice_dfu-1_0_0.hex`
 
 
-## MCU interaction with the OS
+## MCU meets OS
 
 Given that the user possesses a RAVA circuit with the MCU correctly configured with the appropriate fuses and bootloader, the test at this stage involves establishing a connection between the RAVA and the user's computer via the USB port, followed by verifying if the operating system detects the device.
 
