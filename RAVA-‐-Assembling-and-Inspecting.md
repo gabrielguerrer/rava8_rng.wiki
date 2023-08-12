@@ -2,22 +2,21 @@
 
 The first step is fabricating the RAVA's printed circuit board (PCB). 
 Several companies provide PCB manufacturing services, accepting a Gerber file as input.
-The Gerber file in the RAVA's repository contains all the circuit board details, including top and bottom copper layers, solder masks, silk screen information, and drill data.
+The Gerber file in the RAVA's repository contains the circuit board details, including top and bottom copper layers, solder masks, silk screen information, and drill data.
 
 Concerning the circuit components, there are two options
 * The user may choose to acquire and manually solder them to the PCB
-* The user may ask the PCB manufacturing company to sell and solder the components using the BOM and CPL files available in the repository
+* The user may ask the PCB manufacturing company to sell and solder the components using the CPL and BOM files available in the repository
 
-The BOM file is a table containing the position and orientation of each component.  
-The CPL file is a table describing the component's ID code in a given company.
+**Important:** Soldering the microcontroller (MCU) to the PCB before programming its fuses will require the user to include pin headers in the circuit's ICSP/SPI headers. For more details, see the [Microcontroller](https://github.com/gabrielguerrer/rng_rava/wiki/RAVA-%E2%80%90-Assembling-and-Inspecting#microcontroller) section below.
 
-The values of resistors
-More precise specification of can be foun in the following table and in the CPL file.
+The CPL file contains the position and orientation of each component within the assembly.  
+Meanwhile, the BOM file provides access to the manufacturer's distinctive ID code for the components utilized in the circuit.  
 
+To illustrate, let's consider the RAVA circuit v1.0.  
+This imlementation employs the [following components](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_top_bom.csv), which can be visualized in the [circuit schematics](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_schematics.png).
 
-**Important:** with the MCU as described b
-
-### Soldering
+### Manual soldering
 
 If the user is mannualy soldering the components
 correct polatiries of the 6 Zener diodes
@@ -31,7 +30,7 @@ This can be done with a multimeter tool configured to emit a noise in case of sh
 GND and 5V headers
 
 
-## Microcontroller (MCU)
+## Microcontroller
 
 The ATmega32u4 MCU is shipped with the CKDIV8 fuse programmed, causing it to operate at 2 MHz while utilizing a 16 MHz oscillator crystal. 
 To achieve the intended 16MHz clock frequency, the fuse setting must be modified.
