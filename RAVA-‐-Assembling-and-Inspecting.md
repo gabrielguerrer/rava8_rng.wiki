@@ -141,9 +141,9 @@ While a comprehensive assessment necessitates an oscilloscope, we initiate by em
 
 ### Multimeter
 
-A multimeter can detect if the boost converter circuitry is producing the high voltage required to generate the avalanche noise.
-When using 24V Zeners, the voltage measurement between the GND and BV headers should result in a 25.5V value.
-Measurements below this threshold indicate that the system does not achieve the requirements for generating entropy. 
+A multimeter can detect if the boost converter circuitry produces the high voltage required to generate the avalanche noise.
+When using 24V Zeners, the voltage measurement between the GND and BV headers should be above 25V.
+Measurements below this threshold indicate that the system does not meet the entropy generation requirement.
 
 If a failure scenario arises, the user should measure the BV signal frequency using an oscilloscope or other equally capable tool.
 If it deviates from the anticipated 46.9KHz, the user should re-upload the firmware and conduct another evaluation.
@@ -153,5 +153,25 @@ Moreover, the multimeter can check if the VCC, 5V, and 2.5V header measurements 
 The VCC reveals the voltage provided by the USB port, while 5V includes a voltage drop introduced by the fuse, which limits the circuit current to 500mA.
 Under typical circumstances, VCC reads 5.00V, while the 5V header indicates 4.83V and the 2.5V header results in half of the previous measurement rated at 2.42V. 
 
-### Osciloscope
+### Oscilloscope
 
+The oscilloscope's main application is to evaluate the voltage characteristics of the avalanche and differential noise channels.
+
+Under normal circunstances, the avalanche noise exposed by all the Ai headers sould look like the one in the figure below.
+Besides checking the signals unpredicatability in real time, the user should evaluate the mean voltage range of approx
+The oscilloscope is configure to AC decouple the signal, while displaying a time range of 1mus and voltage intervals of 200mV.
+
+![Avalanche Noise](https://github.com/gabrielguerrer/rng_rava/blob/main/images/.jpg)
+
+If a problem arise, do...
+
+Meanwhile, the differential noise presented by the CMPi headers should have simmilar characteristics to the shown below.
+The oscilloscope is configure to DC coupling, while displaying a time range of 1mus and voltage intervals of 200mV.
+
+![Differential Noise](https://github.com/gabrielguerrer/rng_rava/blob/main/images/.jpg)
+
+If a problem arise, do...
+
+A common issue is that one Ai channel is flat at the 2.5V voltage
+By being compared with its mean, the other A channel will produce decent entropy
+However loosing the differential measurement resiliance to environmental influences
