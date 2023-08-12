@@ -14,7 +14,9 @@ The CPL file contains the position and orientation of each component within the 
 Meanwhile, the BOM file provides access to the manufacturer's distinctive ID code for the components utilized in the circuit.  
 
 To illustrate, let's consider the RAVA circuit v1.0.  
-This imlementation employs the [following components](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_top_bom.csv), which can be visualized in the [circuit schematics](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_schematics.png).
+This implementation, depicted below, employs the [following components](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_top_bom.csv), which can be visualized in the [circuit schematics](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_schematics.png).
+
+![RAVA v1.0](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_photo.png)
 
 ### Manual soldering
 
