@@ -135,13 +135,23 @@ To install the RAVA's firmware, see the [RAVA - Firmware installation](https://g
 ## Voltage inspection
 
 Assuming a powered-up RAVA circuit is running the proper firmware, the next important step is to check if the noise sources operate accordingly.
-This auditing task should be accomplished before testing the circuit's random byte outputs, as it can unveil underlying issues that might otherwise remain unnoticed.
+This auditing task should be accomplished before testing the circuit's random byte outputs, as it can unveil issues that might otherwise remain unnoticed.
 
 While a comprehensive assessment necessitates an oscilloscope, we initiate by employing a multimeter to showcase what can be achieved with basic instrumentation. 
 
 ### Multimeter
 
-A multimeter can be used to detect
+A multimeter can detect if the boost converter circuitry is producing the high voltage required to generate the avalanche noise.
+When using 24V Zeners, the voltage measurement between the GND and BV headers should result in a 25.5V value.
+Measurements below this threshold indicate that the system does not achieve the requirements for generating entropy. 
+
+If a failure scenario arises, the user should measure the BV signal frequency using an oscilloscope or other equally capable tool.
+If it deviates from the anticipated 46.9KHz, the user should re-upload the firmware and conduct another evaluation.
+In cases where the frequency is correct, the user should revisit the soldering connections of the boost converter components. 
+
+Moreover, the multimeter can check if the VCC, 5V, and 2.5V header measurements are within their expected voltage ranges.
+The VCC reveals the voltage provided by the USB port, while 5V includes a voltage drop introduced by the fuse, which limits the circuit current to 500mA.
+Under typical circumstances, VCC reads 5.00V, while the 5V header indicates 4.83V and the 2.5V header results in half of the previous measurement rated at 2.42V. 
 
 ### Osciloscope
 
