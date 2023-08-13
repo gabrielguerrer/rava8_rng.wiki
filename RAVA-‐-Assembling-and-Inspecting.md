@@ -157,17 +157,18 @@ Under typical circumstances, VCC reads 5.00V, while the 5V header indicates 4.83
 
 The oscilloscope's main application is to evaluate the voltage characteristics of the avalanche and differential noise channels.
 
-Under normal circumstances, the avalanche noise measured by all four Ai headers should mirror the pattern in the figure below.
+Considering 24V Zeners, the avalanche noise measured in all four Ai headers under normal circumstances should mirror the pattern in the figure below.
 The user should look for a randomly changing signal with the following properties
 * Centered at the voltage reading of the 2.5V header
 * Average peak-to-peak magnitude of approximately 800mV
-* Mean frequency of approximately 2.2MHz
+* Mean frequency of approximately 2.2MHz  
+  (The value of 3.1MHz shown in the figure corresponds to an instant value. For better accuracy, look for a trend plot feature in the oscilloscope that calculates the mean over a time window)
 
 ![Avalanche Noise DC](https://github.com/gabrielguerrer/rng_rava/blob/main/images/wiki_inspect_avalanche_dc.jpg)
 
 > Avalanche Noise, DC coupling: The oscilloscope is configured with horizontal dotted lines representing 1V increments and vertical dotted lines depicting the interval of 1 us.
 
-If the user prefers, it's possible to configure the oscilloscope to AC decouple the signal, allowing for a more detailed observation of the fluctuations, as illustrated below.
+It is also possible to configure the oscilloscope to AC decouple the signal, allowing for a more detailed observation of the avalanche breakdown, as illustrated below.
 
 
 ![Avalanche Noise AC](https://github.com/gabrielguerrer/rng_rava/blob/main/images/wiki_inspect_avalanche_ac.jpg)
@@ -176,11 +177,10 @@ If the user prefers, it's possible to configure the oscilloscope to AC decouple 
 
 If a problem arise, do...
 
-Meanwhile, the differential noise presented by the two CMPi headers should have similar characteristics to the shown below.
-
-The user should look for a randomly changing signal, with the following properties
+Meanwhile, the differential noise exhibited by the two CMPi headers should resemble the characteristics depicted below. 
+The user should look for a randomly changing signal with the following properties
 * Digital signal with two possible states, 0V and 5V
-* Mean frequency of approximately 4.1MHz
+* Mean frequency of approximately 4.1MHz  
 
 ![Differential Noise](https://github.com/gabrielguerrer/rng_rava/blob/main/images/wiki_inspect_differential_dc.jpg)
 
