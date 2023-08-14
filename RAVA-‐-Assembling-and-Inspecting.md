@@ -193,10 +193,11 @@ Troubleshooting Avalanche Noise
 * Check the corresponding operation amplifier connections to the comparator IC.
 
 A common issue is to find one inactive avalanche channel, let's say A1.
-Then, as CMP1 compares the operational A2 channel with a constant signal centered at 2.5V, it generates digital pulses with entropy content linked to the avalanche breakdown events within A2.
+Then, as CMP1 compares the operational A2 channel with a constant signal centered at 2.5V, it generates digital pulses linked to the avalanche breakdown events within A2.
 Although the resultant differential channel might exhibit adequate entropy to pass various statistical tests, it is not functioning in its intended differential mode. This circumstance leads to losing its inherent resilience against external environmental factors.
 
 ## Next steps
 
-* Install the RAVA driver and test the basic functionality
-* Collect random bytes and perform statistical tests using the diagnostics tool
+By ensuring the correct operation of the avalanche and differential noise channels, the user is ready to
+* [Install the RAVA driver]() and test the basic functionality
+* Collect random bytes and [perform statistical tests]() using the diagnostics tool
