@@ -14,7 +14,7 @@ The CPL file contains the position and orientation of each component within the 
 Meanwhile, the BOM file provides access to the manufacturer's distinctive ID code for the components utilized in the circuit.  
 
 To illustrate, let's consider the RAVA circuit v1.0.  
-This implementation, depicted below, employs the [following components](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_top_bom.csv), which can be visualized in the [circuit schematics](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_schematics.png).
+This implementation, depicted below, employs [these components](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_top_bom.csv), which can be visualized in the [circuit schematics](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_schematics.png).
 
 ![RAVA v1.0](https://github.com/gabrielguerrer/rng_rava/blob/main/v1.0/rng_rava_photo.png)
 
@@ -157,7 +157,7 @@ Under typical circumstances, VCC reads 5.00V, while the 5V header indicates 4.83
 
 The oscilloscope's main application is to evaluate the voltage characteristics of the avalanche and differential noise channels.
 
-Considering 24V Zeners, the avalanche noise measured in all four Ai headers under normal circumstances should mirror the pattern in the figure below.
+Considering Semtechs's MM3Z24 24V Zeners, the **avalanche noise** measured in all four Ai headers should mirror the pattern in the figure below.
 The user should look for a randomly changing signal with the following properties
 * Centered at the voltage reading of the 2.5V header
 * Average peak-to-peak magnitude of approximately 800mV
@@ -170,14 +170,17 @@ The user should look for a randomly changing signal with the following propertie
 
 It is also possible to configure the oscilloscope to AC decouple the signal, allowing for a more detailed observation of the avalanche breakdown, as illustrated below.
 
-
 ![Avalanche Noise AC](https://github.com/gabrielguerrer/rng_rava/blob/main/images/wiki_inspect_avalanche_ac.jpg)
 
 > Avalanche Noise, AC coupling: The oscilloscope is configured with horizontal dotted lines representing 200mV increments and vertical dotted lines depicting the interval of 1 us.
 
-If a problem arise, do...
+A given avalanche channel Ai is deemed inactive when it exhibits a signal centered at 2.5V, accompanied by a minor peak-to-peak amplitude.
 
-Meanwhile, the differential noise exhibited by the two CMPi headers should resemble the characteristics depicted below. 
+Troubleshooting Avalanche Noise
+* All four channels are inactive: Verifying whether the boost converter supplies a BV voltage exceeding 25V. If not, inspect the boost converter's connections and confirm whether the device operates with the appropriate firmware.
+* Single channel failure: Evaluate the corresponding Zener diode orientation, then examine its connection to the operational amplifier.
+
+Meanwhile, the **differential noise** exhibited by the two CMPi headers should resemble the characteristics depicted below. 
 The user should look for a randomly changing signal with the following properties
 * Digital signal with two possible states, 0V and 5V
 * Mean frequency of approximately 4.1MHz  
@@ -186,11 +189,12 @@ The user should look for a randomly changing signal with the following propertie
 
 > Differential Noise, DC coupling: The oscilloscope is configured with horizontal dotted lines representing 2V increments and vertical dotted lines depicting the interval of 1 us.
 
-If a problem arise, do...
+Troubleshooting Avalanche Noise
+* Check the corresponding operation amplifier connections to the comparator IC.
 
-A common issue is that one Ai channel is flat at the 2.5V voltage
-By being compared with its mean, the other A channel will produce decent entropy
-However loosing the differential measurement resiliance to environmental influences
+A common issue is to find one inactive avalanche channel, let's say A1.
+Then, as CMP1 compares the operational A2 channel with a constant signal centered at 2.5V, it generates digital pulses with entropy content linked to the avalanche breakdown events within A2.
+Although the resultant differential channel might exhibit adequate entropy to pass various statistical tests, it is not functioning in its intended differential mode. This circumstance leads to losing its inherent resilience against external environmental factors.
 
 ## Next steps
 
