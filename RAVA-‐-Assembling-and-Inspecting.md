@@ -62,7 +62,7 @@ The photo below shows both options connected to an USBASP programmer.
 
 To configure the fuses of Microchip's AVR MCUs, we rely on [AVRDUDE](https://github.com/avrdudes/avrdude/), an open-source software designed to manipulate on-chip memories. 
 
-On a Debian based Linux OS, AVRDUDE can be installed with:
+On a Debian based Linux OS, AVRDUDE can be installed with
 `sudo apt install avrdude`
 
 For installing ARDUDE on a Windows OS, download the [last release](https://github.com/avrdudes/avrdude/releases).  
@@ -112,6 +112,7 @@ Then, upload it with the following command
 
 `avrdude -v -c usbasp -p m32u4 -U flash:w:/path_to_the/ATMega32U4-usbdevice_dfu-1_0_0.hex`
 
+To initiate the bootloader code, users are required to execute a hardware reset on the RAVA device. This procedure is detailed in a subsequent section that provides instructions on how to upload the firmware onto the device.
 
 ## MCU meets OS
 
