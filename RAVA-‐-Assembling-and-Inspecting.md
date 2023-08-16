@@ -62,23 +62,27 @@ The photo below shows both options connected to an USBASP programmer.
 
 To configure the fuses of Microchip's AVR MCUs, we rely on [AVRDUDE](https://github.com/avrdudes/avrdude/), an open-source software designed to manipulate on-chip memories. 
 
-On a Debian based Linux OS, AVRDUDE can be installed with
-`sudo apt install avrdude`
+On a Debian based Linux OS, AVRDUDE can be installed with `sudo apt install avrdude`.
+Depending on your distribution, you may need to grant permission to utilize the USB port. For instance, in Ubuntu, this can be accomplished by including your user in the dialout group with `sudo usermod -a -G dialout $USER`.
+
+On a MacOs, start by installing the package management system [Homebrew](https://brew.sh/), which also installs the Xcode command line tools (xcode-select). Then, get AVRDUDE with `brew install avrdude`.
 
 For installing ARDUDE on a Windows OS, download the [last release](https://github.com/avrdudes/avrdude/releases).  
 Next, download and install [Zadig](https://zadig.akeo.ie/).
-Within the Zadig app, the driver configuration proceeds as
-* In the "Options" menu, ensure that "List all Devices" is checked
+Within the Zadig application, the driver configuration proceeds as
+* In the Options menu, ensure that "List all Devices" is checked
 * From the dropdown list, choose "USBasp"
-* Select the libusbK driver
-* Finally, click on the "Replace Driver" button to complete the installation
+* Select the "libusbK" driver
+* Finally, click on the "Install Driver" button to complete the installation
 
-To check the connection of the programming tool with the MCU, type
+In all OS, to check the connection of the programming tool with the MCU, type
 * USBasp: `avrdude -v -c usbasp -p m32u4` 
-* Arduino as ISP: `avrdude -v -c avrisp -p m32u4 -P /dev/ttyACM0 -b 19200`, where the -P flag designates the port to which the Arduino is connected. In a Windows system, adjust this to the appropriate COM port
+* Arduino as ISP: `avrdude -v -c avrisp -p m32u4 -P /dev/ttyACM0 -b 19200`, where the -P flag designates the port to which the Arduino is connected. 
+
+In a Windows system, replace `avrdude` with `averdude.exe` and adjust the -P argument to the appropriate COM port.
 
 These are the base commands which will be repeated and extended in the forthcoming steps.  
-Should any errors arise, begin the troubleshooting process by confirming whether your operating system identifies the programming device. If this detection is successful, then the issue likely resides within the RAVA circuit itself. In such case, the user should review and validate all connections.
+Should any errors arise, begin the troubleshooting process by confirming whether your operating system identifies the programming device. If this detection is successful, then the issue likely resides within the RAVA circuit. In such case, the user should review and validate all connections.
 
 ### Fuses
 
