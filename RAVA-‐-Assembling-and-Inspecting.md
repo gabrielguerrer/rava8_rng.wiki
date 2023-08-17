@@ -122,14 +122,15 @@ To initiate the bootloader code, users are required to execute a hardware reset 
 
 Given that the user possesses a RAVA circuit with the MCU correctly configured with the appropriate fuses and bootloader, the test at this stage involves establishing a connection between the RAVA and the user's computer via the USB port, followed by verifying if the operating system detects the device.
 
-For Linux users, execute the command `sudo dmesg` and inspect the output for information similar to
+On Linux, execute the command `sudo dmesg` and inspect the output for information similar to
 ```
 [ xxxx.xxxxxx] usb x-x: Product: ATm32U4DFU
 [ xxxx.xxxxxx] usb x-x: Manufacturer: ATMEL
-[ xxxx.xxxxxx] usb x-x: SerialNumber: 1.0.0
 ```
 
-In the Windows OS, open to the Device Manager. At this point, an "ATm32U4DFU" device should be visible, confirming the successful connection.
+On macOS, access the System Report and go to Hardware -> USB to find the listing for the ATm32U4DFU device.
+
+On Windows, open the Device Manager, where the ATm32U4DFU device should be listed.
 
 ## Firmware
 
