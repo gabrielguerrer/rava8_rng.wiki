@@ -188,7 +188,7 @@ Troubleshooting Avalanche Noise
 Meanwhile, the **differential noise** exhibited by the two CMPi headers should resemble the characteristics depicted below. 
 The user should look for a randomly changing signal with the following properties
 * Digital signal with two possible states, 0V and 5V
-* Mean frequency of approximately 4.1MHz  
+* Mean frequency of approximately 3.1MHz  
 
 ![Differential Noise](https://github.com/gabrielguerrer/rng_rava/blob/main/images/wiki_inspect_differential_dc.jpg)
 
