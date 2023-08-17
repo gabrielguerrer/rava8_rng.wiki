@@ -111,8 +111,7 @@ The bootloader is the program that enables firmware updates through the device's
 Since the MCU is shipped from the factory with LB1 and LB2 lock bits enabled, the fuses are effectively locked, rendering them unmodifiable except through the `-e` (erase memory) command. 
 Consequently, the previous command used to reconfigure the fuses resulted in the erasure of the bootloader.
 
-To restore the default bootloader, download it from the [manufacturer's website](https://www.microchip.com/en-us/product/atmega32u4#document-table). For more information about the DFU bootloader, refer to its [datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc7618.pdf).  
-Then, upload it with the following command
+To restore the default bootloader, download it from the [manufacturer's website](https://www.microchip.com/en-us/product/atmega32u4#document-table). For more information about the DFU bootloader, refer to its [datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc7618.pdf). Then, upload it with the following command
 
 `avrdude -v -c usbasp -p m32u4 -U flash:w:/path_to_the/ATMega32U4-usbdevice_dfu-1_0_0.hex`
 
