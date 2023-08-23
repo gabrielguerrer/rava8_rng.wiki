@@ -135,7 +135,11 @@ On Windows, open the Device Manager, where the ATm32U4DFU device should be liste
 
 The randomness characteristics of the RAVA device can only be tested after installing its firmware. Without the firmware, the circuit does not generate the PWM signal used by the boost converter to produce the high voltage that stimulates the reverse Zener diodes into the avalanche noise.
 
-To install the RAVA's firmware, see the [RAVA - Firmware installation](https://github.com/gabrielguerrer/rng_rava_firmware/wiki/RAVA-%E2%80%90-Firmware-installation) wiki section of the project [rng_rava_firmware](https://github.com/gabrielguerrer/rng_rava_firmware/).
+To install the RAVA's firmware, see the [RAVA Firmware - Installation](https://github.com/gabrielguerrer/rng_rava_firmware/wiki/RAVA-Firmware-%E2%80%90-Installation) wiki section of the project [rng_rava_firmware](https://github.com/gabrielguerrer/rng_rava_firmware/).
+
+For those seeking a deeper comprehension of the firmware's inner workings, refer to the wiki section titled [RAVA Firmware ‐ How it works](https://github.com/gabrielguerrer/rng_rava_firmware/wiki/RAVA-Firmware-%E2%80%90-How-it-works).
+
+
 
 ## Voltage inspection
 
