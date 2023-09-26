@@ -151,8 +151,8 @@ While a comprehensive assessment necessitates an oscilloscope, we initiate by em
 ### Multimeter
 
 A multimeter can detect if the boost converter circuitry produces the high voltage required to generate the avalanche noise.
-When using 24V Zeners, the voltage measurement between the GND and BV headers should be above 25V.
-Measurements below this threshold indicate that the system does not meet the entropy generation requirement.
+When using 24V Zeners, the voltage measurement between the GND and BV headers should register approximately 25.5V.
+Any deviation from this value indicate a failure to meet the entropy generation requirements.
 
 If a failure scenario arises, the user should measure the BV signal frequency using an oscilloscope or other equally capable tool.
 If it deviates from the anticipated 46.9KHz, the user should re-upload the firmware and conduct another evaluation.
@@ -207,6 +207,6 @@ Although the resultant differential channel might exhibit adequate entropy to pa
 
 ## Next steps
 
-By ensuring the correct operation of the avalanche and differential noise channels, the user is ready to
+By installing the firmware and ensuring the correct operation of the avalanche and differential noise channels, the user is ready to
 * [Install the RAVA driver]() and test the basic functionality
 * Collect random bytes and [perform statistical tests]() using the diagnostics tool
