@@ -209,4 +209,4 @@ Although the resultant differential channel might exhibit adequate entropy to pa
 
 By installing the firmware and ensuring the correct operation of the avalanche and differential noise channels, the user is ready to
 * Install the [RAVA driver](https://github.com/gabrielguerrer/rng_rava_driver_py) and test the basic functionality
-* Collect random bytes and perform statistical tests using the [diagnostics tool](https://github.com/gabrielguerrer/rng_rava_tools_py)
+* Collect random bytes and perform statistical tests using the [diagnostics tool](https://github.com/gabrielguerrer/rng_rava_diagnostics_py)
