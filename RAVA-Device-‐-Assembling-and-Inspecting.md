@@ -76,8 +76,17 @@ Within the Zadig application, the driver configuration proceeds as
 * Finally, click on the "Install Driver" button to complete the installation
 
 In all OS, to check the connection of the programming tool with the MCU, type
-* USBasp: `avrdude -v -c usbasp -p m32u4` 
-* Arduino as ISP: `avrdude -v -c avrisp -p m32u4 -P /dev/ttyACM0 -b 19200`, where the -P flag designates the port to which the Arduino is connected. 
+
+USBasp 
+```
+avrdude -v -c usbasp -p m32u4
+```
+
+Arduino as ISP
+```
+avrdude -v -c avrisp -p m32u4 -P /dev/ttyACM0 -b 19200
+```
+, where the -P flag designates the port to which the Arduino is connected. 
 
 In a Windows system, replace `avrdude` with `averdude.exe` and adjust the -P argument to the appropriate COM port.
 
@@ -88,17 +97,25 @@ Should any errors arise, begin the troubleshooting process by confirming whether
 
 The AVRDUDE command to reprogram the lfuse, hfuse, efuse, and lock bytes is
 
-`avrdude -v -c usbasp -p m32u4 -e -U lfuse:w:0xff:m -U hfuse:w:0xd9:m -U efuse:w:0xf3:m -U lock:w:0xcf:m`
+```
+avrdude -v -c usbasp -p m32u4 -e -U lfuse:w:0xff:m -U hfuse:w:0xd9:m -U efuse:w:0xf0:m -U lock:w:0xce:m
+```
 
-The employed fuse values correspond to configuration choices which can be visualized through the use of [this fuse calculator](http://eleccelerator.com/fusecalc/fusecalc.php?chip=atmega32u4)
+The employed fuse values correspond to configuration choices which can be visualized through the use of [this fuse calculator](https://eleccelerator.com/fusecalc/fusecalc.php?chip=atmega32u4&LOW=FF&HIGH=D9&EXTENDED=F0&LOCKBIT=CE)
 
-![Fuse options](https://github.com/gabrielguerrer/rng_rava/blob/main/images/wiki_mcu_fuses.jpg)
+![Fuse options](https://github.com/gabrielguerrer/rng_rava/blob/main/images/wiki_mcu_fuses.png)
 
-In summary, the specified fuse values states that
-* The MCU will operate within a clock derived from a Low Power Crystal Oscillator of 8MHz or 16MHz (CKSEL and CKDIV8)
-* It is not possible to modify the bootloader via the USB interface (LOCKBIT 4&5)
-* It is possible to upload firmware via the USB interface (SPIEN)
-* Upon an external reset signal, the device will initiate the bootloader (HWBE)
+In summary, the specified fuse bit configuration states that
+* The MCU will operate within a clock derived from a Low Power Crystal Oscillator of 16MHz (CKSEL and CKDIV8)
+* External SPI programmer can be used to interact with the device (SPIEN)
+* 4KB reserved for bootloader section (BOOTSZ)
+* Triggers Brown-out Detection (BOD) if Vcc < 4.3V (BODLEVEL) 
+* Bootloader is accessible only via an external reset (HWBE and BOOTRST)
+
+The lockbit specifies that
+* LB_MODE_2: External SPI programmers can read Flash/EEPROM/fuses, but cannot write or modify them. A chip erase is required first, which clears the lock bits
+* BLB0_MODE_1: Bootloader has unrestricted read and write access to the application section
+* BLB0_MODE_3: Application cannot read or write the bootloader section
 
 For more information in the AVRDUDE parameters, see the [user manual](https://www.nongnu.org/avrdude/user-manual/avrdude_3.html).
 
