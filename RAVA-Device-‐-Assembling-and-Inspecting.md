@@ -130,7 +130,9 @@ Consequently, the previous command used to reconfigure the fuses resulted in the
 
 To restore the default bootloader, download it from the [manufacturer's website](https://www.microchip.com/en-us/product/atmega32u4#document-table). For more information about the DFU bootloader, refer to its [datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc7618.pdf). Then, upload it with the following command
 
-`avrdude -v -c usbasp -p m32u4 -U flash:w:/path_to_the/ATMega32U4-usbdevice_dfu-1_0_0.hex`
+```
+avrdude -v -c usbasp -p m32u4 -U flash:w:/path_to_the/ATMega32U4-usbdevice_dfu-1_0_0.hex
+```
 
 To initiate the bootloader code, users are required to execute a hardware reset on the RAVA device. This procedure is detailed in a subsequent section that provides instructions on how to upload the firmware onto the device.
 
