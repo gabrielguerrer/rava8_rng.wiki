@@ -62,10 +62,20 @@ The photo below shows both options connected to an USBASP programmer.
 
 To configure the fuses of Microchip's AVR MCUs, we rely on [AVRDUDE](https://github.com/avrdudes/avrdude/), an open-source software designed to manipulate on-chip memories. 
 
-On a Debian based Linux OS, AVRDUDE can be installed with `sudo apt install avrdude`.
-Depending on your distribution, you may need to grant permission to utilize the USB port. For instance, in Ubuntu, this can be accomplished by including your user in the dialout group with `sudo usermod -a -G dialout $USER`.
+On a Debian based Linux OS, AVRDUDE can be installed with 
+```
+sudo apt install avrdude
+````
 
-On a MacOs, start by installing the package management system [Homebrew](https://brew.sh/), which also installs the Xcode command line tools (xcode-select). Then, get AVRDUDE with `brew install avrdude`.
+Depending on your distribution, you may need to grant permission to utilize the USB port. For instance, in Ubuntu, this can be accomplished by including your user in the dialout group with 
+```
+sudo usermod -a -G dialout $USER
+```
+
+On a MacOs, start by installing the package management system [Homebrew](https://brew.sh/), which also installs the Xcode command line tools (`xcode-select`). Then, get AVRDUDE with 
+```
+brew install avrdude
+```
 
 For installing ARDUDE on a Windows OS, download the [last release](https://github.com/avrdudes/avrdude/releases).  
 Next, download and install [Zadig](https://zadig.akeo.ie/).
@@ -75,30 +85,45 @@ Within the Zadig application, the driver configuration proceeds as
 * Select the "libusbK" driver
 * Finally, click on the "Install Driver" button to complete the installation
 
-In all OS, to check the connection of the programming tool with the MCU, type
+In all OS, to check the connection of the programming tool with the MCU, type:
 
 USBasp 
 ```
 avrdude -v -c usbasp -p m32u4
 ```
 
-Arduino as ISP
+Arduino as ISP (where the -P flag designates the port to which the Arduino is connected)
 ```
 avrdude -v -c avrisp -p m32u4 -P /dev/ttyACM0 -b 19200
 ```
-, where the -P flag designates the port to which the Arduino is connected. 
 
 In a Windows system, replace `avrdude` with `averdude.exe` and adjust the -P argument to the appropriate COM port.
+
+For more information in the AVRDUDE parameters, see the [user manual](https://www.nongnu.org/avrdude/user-manual/avrdude_3.html).
 
 These are the base commands which will be repeated and extended in the forthcoming steps.  
 Should any errors arise, begin the troubleshooting process by confirming whether your operating system identifies the programming device. If this detection is successful, then the issue likely resides within the RAVA circuit. In such case, the user should review and validate all connections.
 
+
+### Bootloader
+
+The bootloader is the program that enables firmware updates through the device's USB interface.
+
+Since the MCU is shipped from the factory with LB1 and LB2 lock bits enabled, the fuses are effectively locked, rendering them unmodifiable except through the `-e` (erase memory) command. 
+
+To install the default bootloader, download it from the [manufacturer's website](https://www.microchip.com/en-us/product/atmega32u4#document-table). For more information about the DFU bootloader, refer to its [datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc7618.pdf). Then, upload it with the following command
+```
+avrdude -v -c usbasp -p m32u4 -e -U flash:w:/path_to_the/ATMega32U4-usbdevice_dfu-1_0_0.hex
+```
+
+To initiate the bootloader code, users are required to execute a hardware reset on the RAVA device. This procedure is detailed in a subsequent section that provides instructions on how to upload the firmware onto the device.
+
+
 ### Fuses
 
-The AVRDUDE command to reprogram the lfuse, hfuse, efuse, and lock bytes is
-
+After installing the bootloader, the fuses and lock bits should be programmed  with the following command
 ```
-avrdude -v -c usbasp -p m32u4 -e -U lfuse:w:0xff:m -U hfuse:w:0xd9:m -U efuse:w:0xf0:m -U lock:w:0xce:m
+avrdude -v -c usbasp -p m32u4 -U lfuse:w:0xff:m -U hfuse:w:0xd9:m -U efuse:w:0xf0:m -U lock:w:0xce:m
 ```
 
 The employed fuse values correspond to configuration choices which can be visualized through the use of [this fuse calculator](https://eleccelerator.com/fusecalc/fusecalc.php?chip=atmega32u4&LOW=FF&HIGH=D9&EXTENDED=F0&LOCKBIT=CE)
@@ -112,29 +137,13 @@ In summary, the specified fuse bit configuration states that
 * Triggers Brown-out Detection (BOD) if Vcc < 4.3V (BODLEVEL) 
 * Bootloader is accessible only via an external reset (HWBE and BOOTRST)
 
-The lockbit specifies that
+The lockbit specifies
 * LB_MODE_2: External SPI programmers can read Flash/EEPROM/fuses, but cannot write or modify them. A chip erase is required first, which clears the lock bits
 * BLB0_MODE_1: Bootloader has unrestricted read and write access to the application section
 * BLB0_MODE_3: Application cannot read or write the bootloader section
 
-For more information in the AVRDUDE parameters, see the [user manual](https://www.nongnu.org/avrdude/user-manual/avrdude_3.html).
-
 For more information in the ATmega32u4 fuse parameters, see the the [ATmega32u4 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf).
 
-### Bootloader
-
-The bootloader is the program that enables firmware updates through the device's USB interface.
-
-Since the MCU is shipped from the factory with LB1 and LB2 lock bits enabled, the fuses are effectively locked, rendering them unmodifiable except through the `-e` (erase memory) command. 
-Consequently, the previous command used to reconfigure the fuses resulted in the erasure of the bootloader.
-
-To restore the default bootloader, download it from the [manufacturer's website](https://www.microchip.com/en-us/product/atmega32u4#document-table). For more information about the DFU bootloader, refer to its [datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc7618.pdf). Then, upload it with the following command
-
-```
-avrdude -v -c usbasp -p m32u4 -U flash:w:/path_to_the/ATMega32U4-usbdevice_dfu-1_0_0.hex
-```
-
-To initiate the bootloader code, users are required to execute a hardware reset on the RAVA device. This procedure is detailed in a subsequent section that provides instructions on how to upload the firmware onto the device.
 
 ## MCU meets OS
 
@@ -150,6 +159,7 @@ On macOS, access the System Report and go to Hardware -> USB to find the listing
 
 On Windows, open the Device Manager, where the ATm32U4DFU device should be listed.
 
+
 ## Firmware
 
 The randomness characteristics of the RAVA device can only be tested after installing its firmware. Without the firmware, the circuit does not generate the PWM signal used by the boost converter to produce the high voltage that stimulates the reverse Zener diodes into the avalanche noise.
@@ -157,7 +167,6 @@ The randomness characteristics of the RAVA device can only be tested after insta
 To install the RAVA's firmware, see the [RAVA Firmware - Installation](https://github.com/gabrielguerrer/rng_rava_firmware/wiki/RAVA-Firmware-%E2%80%90-Installation) wiki section of the project [rng_rava_firmware](https://github.com/gabrielguerrer/rng_rava_firmware/).
 
 For those seeking a deeper comprehension of the firmware's inner workings, refer to the wiki section titled [RAVA Firmware ‐ How it works](https://github.com/gabrielguerrer/rng_rava_firmware/wiki/RAVA-Firmware-%E2%80%90-How-it-works).
-
 
 
 ## Voltage inspection
