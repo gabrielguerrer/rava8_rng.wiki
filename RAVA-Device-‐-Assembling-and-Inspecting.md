@@ -123,10 +123,10 @@ To initiate the bootloader code, users are required to execute a hardware reset 
 
 After installing the bootloader, the fuses and lock bits should be programmed  with the following command
 ```
-avrdude -v -c usbasp -p m32u4 -U lfuse:w:0xff:m -U hfuse:w:0xd9:m -U efuse:w:0xf0:m -U lock:w:0xce:m
+avrdude -v -c usbasp -p m32u4 -U lfuse:w:0xff:m -U hfuse:w:0xd9:m -U efuse:w:0xf3:m -U lock:w:0xce:m
 ```
 
-The employed fuse values correspond to configuration choices which can be visualized through the use of [this fuse calculator](https://eleccelerator.com/fusecalc/fusecalc.php?chip=atmega32u4&LOW=FF&HIGH=D9&EXTENDED=F0&LOCKBIT=CE)
+The employed fuse values correspond to configuration choices which can be visualized through the use of [this fuse calculator](https://eleccelerator.com/fusecalc/fusecalc.php?chip=atmega32u4&LOW=FF&HIGH=D9&EXTENDED=F3&LOCKBIT=CE)
 
 ![Fuse options](https://github.com/gabrielguerrer/rng_rava/blob/main/images/wiki_mcu_fuses.png)
 
@@ -134,7 +134,7 @@ In summary, the specified fuse bit configuration states that
 * The MCU will operate within a clock derived from a Low Power Crystal Oscillator of 16MHz (CKSEL and CKDIV8)
 * External SPI programmer can be used to interact with the device (SPIEN)
 * 4KB reserved for bootloader section (BOOTSZ)
-* Triggers Brown-out Detection (BOD) if Vcc < 4.3V (BODLEVEL) 
+* Triggers Brown-out Detection (BOD) if Vcc < 2.6V (BODLEVEL) 
 * Bootloader is accessible only via an external reset (HWBE and BOOTRST)
 
 The lockbit specifies
